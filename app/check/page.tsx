@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { isCheckAuthorized } from "../../lib/check-auth";
@@ -70,12 +71,11 @@ async function getAnalytics(): Promise<AnalyticsData> {
   }
 
   const [homeCount, dailyTraffic, topRoutes] = await Promise.all([
-    query<CountResponse>("count", { filter: "requestPath eq '/'" }),
+    query<CountResponse>("count", {}),
     query<AggregateResponse>("aggregate", {
       since,
       until,
       by: "day",
-      filter: "requestPath eq '/'",
     }),
     query<AggregateResponse>("aggregate", {
       since,
@@ -164,12 +164,12 @@ export default async function CheckPage() {
   return (
     <main className="min-h-screen bg-[#f6f6f3] px-5 py-10 text-[#171717] sm:px-8">
       <div className="mx-auto max-w-5xl">
-        <a
+        <Link
           href="/"
           className="text-sm text-black/55 underline-offset-4 hover:text-black hover:underline"
         >
           ← Back to portfolio
-        </a>
+        </Link>
 
         <header className="mt-10 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -183,12 +183,12 @@ export default async function CheckPage() {
               Page views and visitor trends for your portfolio.
             </p>
           </div>
-          <a
+          <Link
             href="/check"
             className="rounded-lg border border-black/15 bg-white px-4 py-2 text-sm font-medium hover:bg-black/5"
           >
             Refresh data
-          </a>
+          </Link>
         </header>
 
         {!configured && (
@@ -211,17 +211,17 @@ export default async function CheckPage() {
           <>
             <section className="mt-8 grid gap-4 sm:grid-cols-3">
               <StatCard
-                label="Homepage page views"
+                label="Site page views"
                 value={analytics.totalPageviews}
-                detail="All recorded views of /"
+                detail="All recorded page views"
               />
               <StatCard
-                label="Homepage visitors"
+                label="Site visitors"
                 value={analytics.totalVisitors}
-                detail="Unique visitors to /"
+                detail="Recorded visitors across your site"
               />
               <StatCard
-                label="Homepage views, last 7 days"
+                label="Page views, last 7 days"
                 value={analytics.daily.reduce(
                   (total, day) => total + (day.pageviews ?? 0),
                   0,
@@ -233,7 +233,7 @@ export default async function CheckPage() {
             <section className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
                 <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="font-semibold">Homepage views by day</h2>
+                  <h2 className="font-semibold">Site page views by day</h2>
                   <span className="text-xs text-black/45">Last 7 days · UTC data</span>
                 </div>
                 <div className="mt-6 space-y-4">
