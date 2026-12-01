@@ -44,6 +44,8 @@ async function getAnalytics(): Promise<AnalyticsData> {
   if (!token || !projectId) {
     throw new Error("Missing Vercel analytics configuration.");
   }
+  const apiToken: string = token;
+  const apiProjectId: string = projectId;
 
   const today = new Date();
   const sinceDate = new Date(today);
@@ -52,13 +54,14 @@ async function getAnalytics(): Promise<AnalyticsData> {
   const until = dateString(today);
 
   async function query<T>(endpoint: string, values: Record<string, string>) {
-    const params = new URLSearchParams({ projectId, ...values });
+    const params = new URLSearchParams(values);
+    params.set("projectId", apiProjectId);
     if (teamId) params.set("teamId", teamId);
 
     const response = await fetch(
       `https://api.vercel.com/v1/query/web-analytics/visits/${endpoint}?${params.toString()}`,
       {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${apiToken}` },
         cache: "no-store",
       },
     );
