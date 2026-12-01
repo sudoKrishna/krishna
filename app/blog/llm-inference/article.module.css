@@ -99,11 +99,13 @@
 }
 .chapterDot {
   position: absolute;
+  top: 50%;
   left: 0.16rem;
   width: 0.47rem;
   height: 0.47rem;
   border-radius: 50%;
-  background: #111;
+  background: var(--chapter-ink, #5e6ad2);
+  transform: translateY(-50%);
 }
 .main {
   min-width: 0;
@@ -812,9 +814,9 @@
   color: var(--chapter-ink, #111);
 }
 .chapterDot {
-  width: 0.26rem;
-  height: 1rem;
-  border-radius: 1rem;
+  width: 0.47rem;
+  height: 0.47rem;
+  border-radius: 50%;
 }
 .root .tocToggle {
   display: none;
@@ -1199,5 +1201,129 @@
   .root *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+
+.closingNote {
+  max-width: 680px;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid #5e6ad2;
+  border-radius: 0 0.7rem 0.7rem 0;
+  background: #f7f7fa;
+  color: #252525;
+}
+.closingNote p {
+  font:
+    400 clamp(1.1rem, 2.5vw, 1.35rem) / 1.55 var(--article-serif),
+    Georgia,
+    serif;
+}
+.closingNote cite {
+  display: block;
+  margin-top: 0.6rem;
+  color: #6b7280;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.guideLink {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 2rem;
+  color: #5e6ad2 !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.guideLink:hover {
+  text-decoration: underline !important;
+}
+.floatingDock {
+  position: fixed;
+  z-index: 50;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgb(229 231 235 / 85%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+.dockProgress {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.dockLabel {
+  max-width: 7rem;
+  overflow: hidden;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dockDivider {
+  flex: none;
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.15rem;
+  background: #e5e7eb;
+}
+.root .dockButton {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7280;
+  text-decoration: none;
+}
+.root .dockButton:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+.root button.dockButton:not(.hotspot)::after {
+  content: none;
+  display: none;
+}
+.dockButton svg {
+  width: 1rem;
+  height: 1rem;
+}
+.dockStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 390px) {
+  .dockLabel {
+    max-width: 4.5rem;
+  }
+  .floatingDock {
+    gap: 0.2rem;
+    padding-inline: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapters a {
+    scroll-behavior: auto;
   }
 }

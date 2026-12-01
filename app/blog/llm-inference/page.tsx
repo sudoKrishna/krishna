@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { ArticleReveals } from "./article-reveals";
 import { GpuExplorer } from "./gpu";
-import { ArticleNavigation, CostLab, MemoryLab } from "./labs";
+import { CostLab, MemoryLab } from "./labs";
+import { ArticleChrome } from "./article-chrome";
 import { LearningFlow } from "./learning-flow";
 import { TokenPipeline } from "./token-pipeline";
 import styles from "./article.module.css";
@@ -53,7 +54,7 @@ export default function InferenceArticle() {
     >
       <ArticleReveals />
       <div className={styles.layout}>
-        <ArticleNavigation />
+        <ArticleChrome />
         <main className={styles.main}>
           <header
             className={styles.hero}
@@ -305,6 +306,21 @@ export default function InferenceArticle() {
           </article>
 
           <footer className={styles.sources}>
+            <blockquote className={styles.closingNote}>
+              <p>
+                “A search engine cannot reward information it cannot reliably
+                reach, render, and interpret.”
+              </p>
+              <cite>Krishna Chaudhary · Engineering notes</cite>
+            </blockquote>
+            <a
+              className={styles.guideLink}
+              href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read Google’s SEO starter guide <span aria-hidden="true">↗</span>
+            </a>
             <h3>Further reading</h3>
             <ul>
               <li>
