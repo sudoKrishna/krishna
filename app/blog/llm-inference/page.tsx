@@ -319,7 +319,6 @@ export default function InferenceArticle() {
               target="_blank"
               rel="noreferrer"
             >
-              Read Google’s SEO starter guide <span aria-hidden="true">↗</span>
             </a>
             <h3>Further reading</h3>
             <ul>
