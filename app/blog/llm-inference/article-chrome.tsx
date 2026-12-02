@@ -1,16 +1,34 @@
 "use client";
 
-import {
-  BriefcaseBusiness,
-  Check,
-  Copy,
-  GitFork,
-  Share2,
-} from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import styles from "./article.module.css";
+
+function GitHubLogo() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 1.99 3.11 1.52.1-.71.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+    </svg>
+  );
+}
+
+function XLogo() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function LinkedInLogo() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.85-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.354V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 9h3.56v11.452H3.56z" />
+    </svg>
+  );
+}
 
 const chapters = [
   ["top", "Overview"],
@@ -93,9 +111,6 @@ export function ArticleChrome() {
     chapters.find(([id]) => id === active)?.[1] ?? "Overview";
   const circumference = 2 * Math.PI * 11;
   const iconClass = styles.dockButton;
-  const articleUrl =
-    typeof window === "undefined" ? "" : window.location.href;
-
   return (
     <>
       <aside className={styles.sidebar}>
@@ -193,30 +208,33 @@ export function ArticleChrome() {
         <span className={styles.dockDivider} aria-hidden="true" />
         <a
           className={iconClass}
-          href="https://github.com/sudoKrishna/krishna"
+          href="https://github.com/sudoKrishna"
           target="_blank"
           rel="noreferrer"
-          aria-label="GitHub"
+          aria-label="GitHub profile"
+          title="GitHub"
         >
-          <GitFork aria-hidden="true" />
+          <GitHubLogo />
         </a>
         <a
           className={iconClass}
-          href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(articleUrl)}`}
+          href="https://x.com/cha73066"
           target="_blank"
           rel="noreferrer"
-          aria-label="Share on X"
+          aria-label="X profile"
+          title="X"
         >
-          <Share2 aria-hidden="true" />
+          <XLogo />
         </a>
         <a
           className={iconClass}
-          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
+          href="https://www.linkedin.com/in/krishna-chaudhary-1b287526b/"
           target="_blank"
           rel="noreferrer"
-          aria-label="Share on LinkedIn"
+          aria-label="LinkedIn profile"
+          title="LinkedIn"
         >
-          <BriefcaseBusiness aria-hidden="true" />
+          <LinkedInLogo />
         </a>
         <button
           className={iconClass}
