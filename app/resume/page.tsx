@@ -71,8 +71,9 @@ export default function ResumePreview() {
               </h2>
 
               <p className="mt-4 text-[var(--muted)] leading-relaxed">
-                Passionate Full Stack & Web3 developer with strong expertise
-                in JavaScript, TypeScript, React, Next.js, and Solana...
+                Inference engineer at DNE Labs building streaming text-to-speech
+                systems with Python and TypeScript. My work also covers inference
+                benchmarking, LLM tool use, and agent evaluation.
               </p>
             </div>
 
