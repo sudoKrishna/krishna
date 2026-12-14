@@ -46,14 +46,14 @@ export function History(){
 
 export function Results(){
  return <>
-  <h3 className="text-xl font-medium">When did history hurt?</h3>
+  <h3 className="text-xl font-medium">How did live and single-frame answers compare?</h3>
   <p>In <a className="underline" href="https://www.respan.ai/blog/introducing-span-3">Respan’s wildlife demonstration</a>, nine clips supplied 45 checks at two checks per second. For each task, the gap below equals 100 × (streaming correct − single-frame correct) / 45.</p>
   <Table columns={["Task","Streaming","Single frame","Gap in percentage points"]} rows={[
    ["Species","29/45 · 64.4%","33/45 · 73.3%","−8.9"],
    ["Animal count","31/45 · 68.9%","38/45 · 84.4%","−15.6"]
   ]}/>
   <p>The count gap amounts to seven fewer correct answers. The totals cannot tell us which moments changed or whether a single difficult clip drove the gap. Nearby frames share animals and lighting, so treating all 45 moments as independent would overstate the evidence.</p>
-  <p>Replay identical frames with three policies. Carry state continuously, reset at scene cuts, then reset every frame. Record paired errors per clip and time to recover after an animal leaves. If resets help mostly after cuts, stale state becomes a plausible explanation. Test it on held-out cameras and resample whole clips for uncertainty intervals.</p>
+  <p>In a prototype with explicit control over memory, replay identical frames with three policies. Carry state continuously, reset at scene cuts, then reset every frame. Record paired errors per clip and time to recover after an animal leaves. If resets help mostly after cuts, stale state becomes a plausible explanation. Test it on held-out cameras and resample whole clips for uncertainty intervals.</p>
   <h3 className="text-xl font-medium">Long-horizon precision study</h3>
   <p>At 1,000, 10,000, 100,000 and 1,000,000 frames, compare a compressed run with BF16. The last checkpoint is about 55.6 hours at 5 FPS. Measure relative state error ‖ĥₜ − hₜ‖₂ / max(‖hₜ‖₂, 10⁻⁸), decision disagreement and recall against human labels. Agreement with BF16 alone cannot establish accuracy.</p>
  </>

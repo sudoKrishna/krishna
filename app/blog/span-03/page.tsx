@@ -83,44 +83,50 @@ export default function Span03Article(){
     <p>Allocate one slot per camera and question set. Store the stream ID, model version and last committed frame number alongside the state. Checkpoint those fields together. On migration, stop updates on the old worker, restore the checkpoint and replay later frames in order. Reject duplicate writes by sequence number.</p>
    <Improvement title="Deadline-aware continuous batching + CUDA Graphs" detail="Group independent streams with compatible shapes, keep state GPU-local, and capture stable execution paths where supported." test="Compare aggregate FPS, p95 latency, deadline misses and GPU utilization."/>
    </Section>
-   <Section id="optimization" n="06" title="Where could Span-03 improve?">
+   <Section id="optimization" n="06" title="What could improve inference?">
     <div className="overflow-hidden rounded-2xl border border-slate-200">
      <div aria-hidden="true" className="hidden grid-cols-2 bg-slate-100 text-sm font-semibold text-slate-900 sm:grid">
       <span className="px-5 py-3">What Respan showed</span>
-      <span className="px-5 py-3">What we could test</span>
+      <span className="px-5 py-3">Open questions</span>
      </div>
      <ul className="divide-y divide-slate-200 text-[15px] leading-6">
       {[
-       ["Span-03 uses earlier frames to answer questions.", "Give uncertain observations less weight so one bad frame has less influence later."],
-       ["It counted animals correctly in 31 of 45 live checks, versus 38 on single frames.", "Recount from a fresh frame when animals enter or leave the scene."],
-       ["It processes five frames per second.", "Sample fewer frames in quiet scenes and check whether we still catch brief events."],
-       ["One camera stream costs $0.20 per hour at that rate.", "Process frames from several cameras together and measure the cost per stream."],
+       ["Respan says Span-03 uses earlier observations to answer questions.", "For clips with identical final frames but different histories, does it distinguish what happened earlier?"],
+       ["Across nine wildlife clips, live counts were correct at 31 of 45 moments. Single-frame counts were correct at 38 of 45.", "Does that gap persist on new cameras? The totals alone cannot explain its cause."],
+       ["Respan quotes $0.20 per stream-hour at five frames per second.", "How many streams can one GPU serve within a given latency target? The price alone cannot tell us."],
       ].map(([finding, proposal])=>(
        <li key={finding} className="grid sm:grid-cols-2">
         <p className="px-5 pt-4 pb-2 sm:pb-4">
          <span className="sr-only">What Respan showed. </span>{finding}
         </p>
         <p className="px-5 pb-4 text-slate-950 sm:bg-slate-50 sm:pt-4">
-         <strong className="sm:sr-only">What we could test. </strong>{proposal}
+         <strong className="sm:sr-only">Open question. </strong>{proposal}
         </p>
        </li>
       ))}
      </ul>
     </div>
-    <p className="text-sm leading-6 text-slate-500">Source <a className="underline underline-offset-4" href="https://www.respan.ai/blog/introducing-span-3">Respan’s launch demos and pricing</a>. The proposed changes still need testing.</p>
+    <p className="text-sm leading-6 text-slate-500">Source · <a className="underline underline-offset-4" href="https://www.respan.ai/blog/introducing-span-3">Respan’s launch demos and pricing</a>. These results do not establish that any proposed change would improve Span-03.</p>
+    <h3 className="text-xl font-medium text-slate-950">Four inference experiments</h3>
+    <p>I’d profile a prototype first. Respan may already use these techniques. Each test below depends on where the prototype spends time.</p>
+    <ul className="grid gap-3 sm:grid-cols-2">
+     {[
+      ["Batch across cameras", "If the GPU waits for work, group ready frames from different cameras while preserving each camera’s frame order.", "More streams meeting the same deadline."],
+      ["Decode video on the GPU", "If CPU decoding delays frames, compare it with NVDEC and GPU resizing.", "Less time from capture to decision at the same load."],
+      ["Reuse state buffers", "If allocating memory causes stalls, reserve a reusable slot for each active stream.", "Shorter stalls as cameras connect, within the same memory budget."],
+      ["Replay GPU operations", "If CPU launches leave gaps between GPU operations, test CUDA Graphs for repeated batch shapes.", "Lower frame latency including input copies and replay overhead."],
+     ].map(([title,test,goal])=>(
+      <li key={title} className="rounded-xl border border-slate-200 p-4 text-sm leading-6">
+       <h4 className="font-semibold text-slate-950">{title}</h4>
+       <p className="mt-2">{test}</p>
+       <p className="mt-3 border-t border-slate-100 pt-3"><strong>Goal</strong> · {goal}</p>
+      </li>
+     ))}
+    </ul>
     <details className="space-y-5">
-     <summary className="cursor-pointer text-sm font-medium text-slate-800">Explore the engineering details</summary>
-    <div className="grid gap-3 sm:grid-cols-2">{[
-     ["Temporal feature caching","Reuse valid frame features; benchmark encoder time and drift."],
-     ["State-aware continuous batching","Combine independent streams without breaking temporal ordering."],
-     ["Preallocated state pool","Remove allocations and control GPU memory fragmentation."],
-     ["CUDA Graphs and kernel fusion","Test launch-bound workloads and compatible recurrent operations."],
-     ["Adaptive FPS","Lower compute in quiet scenes; measure missed short events."],
-     ["GPU-native decode","Profile NVDEC and host-device transfer cost."],
-     ["FP8/FP4 experiments","Compare throughput, accuracy and actual kernel support."],
-     ["Question embedding reuse","Cache identical question representations where valid."]
-    ].map(([title,body],i)=><div className="rounded-xl border border-slate-200 p-5" key={title}><span className="font-mono text-xs text-slate-700">HYPOTHESIS {String(i+1).padStart(2,"0")}</span><h3 className="mt-2 font-semibold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p></div>)}</div>
-    <h3 className="text-xl font-medium">Which serving techniques transfer?</h3>
+     <summary className="cursor-pointer text-sm font-medium text-slate-800">Benchmark method and additional experiments</summary>
+    <p>Replay the same timestamped clips on the same GPU with identical model weights, resolution and frame rate. Change one setting per run. Repeat each trial and compare median and 95th-percentile latency, missed deadlines, dropped frames and event recall. For capacity tests, increase the stream count until the deadline target fails.</p>
+    <p>For feature caching, compare full encoding against reuse of unchanged regions. Check accuracy after motion and scene cuts. Test lower precision separately against BF16 over long streams to detect drift.</p>
     <p>Start with data parallelism across cameras. Keep each stream on one worker until queue delay outweighs migration cost. For reusable question embeddings, key the cache by model version, preprocessing settings and exact question text. Two cameras can share the question while keeping separate histories.</p>
     <p>Compare CPU decode and upload against NVDEC with GPU resizing. Then test <Term name="CUDA Graphs"/> for common batch shapes. Separately fuse the gate, activation and state write when profiling shows intermediate memory traffic dominates. Record kernel time and end-to-end time separately.</p>
     <p>For a 30-second clip, sampling 20 quiet seconds at 2 FPS and 10 active seconds at 10 FPS gives 140 frames, versus 150 at a fixed 5 FPS. A 200 ms event can fit entirely between quiet samples. Sweep event duration and onset time before selecting a lower sampling rate.</p>

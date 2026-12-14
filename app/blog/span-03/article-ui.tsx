@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 const sections = [
  ["public","What we know"], ["architecture","Frame pipeline"],
  ["vision","Vision encoder"], ["memory","Stream memory"],
- ["serving","Batch scheduling"], ["optimization","What to improve"],
+ ["serving","Batch scheduling"], ["optimization","Inference tests"],
  ["experiments","Experiments"], ["reading","Sources"],
 ];
 
@@ -41,4 +41,4 @@ export function SectionNav(){
  </nav>
 }
 export function Reveal({children}:{children:ReactNode}){const reduce=useReducedMotion();return <motion.div initial={reduce?false:{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:reduce?0:.45,ease:"easeOut"}}>{children}</motion.div>}
-export function Improvement({title,detail,test}:{title:string;detail:string;test:string}){return <Reveal><div className="my-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7"><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-neutral-500">Proposed improvement</p><h3 className="mt-2 text-lg font-semibold tracking-tight text-neutral-950">{title}</h3><p className="mt-2 text-sm leading-7">{detail}</p><div className="mt-4 border-t border-neutral-200 pt-3 text-xs leading-6"><strong>Validation → </strong>{test}</div></div></Reveal>}
+export function Improvement({title,detail,test}:{title:string;detail:string;test:string}){return <Reveal><div className="my-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7"><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-neutral-500">Experiment to run</p><h3 className="mt-2 text-lg font-semibold tracking-tight text-neutral-950">{title}</h3><p className="mt-2 text-sm leading-7">{detail}</p><div className="mt-4 border-t border-neutral-200 pt-3 text-xs leading-6"><strong>Validation → </strong>{test}</div></div></Reveal>}
