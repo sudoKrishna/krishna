@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 const sections = [
  ["public","What we know"], ["architecture","Frame pipeline"],
  ["vision","Vision encoder"], ["memory","Stream memory"],
- ["serving","Batch scheduling"], ["optimization","Optimizations"],
+ ["serving","Batch scheduling"], ["optimization","What to improve"],
  ["experiments","Experiments"], ["reading","Sources"],
 ];
 

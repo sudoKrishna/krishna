@@ -83,8 +83,33 @@ export default function Span03Article(){
     <p>Allocate one slot per camera and question set. Store the stream ID, model version and last committed frame number alongside the state. Checkpoint those fields together. On migration, stop updates on the old worker, restore the checkpoint and replay later frames in order. Reject duplicate writes by sequence number.</p>
    <Improvement title="Deadline-aware continuous batching + CUDA Graphs" detail="Group independent streams with compatible shapes, keep state GPU-local, and capture stable execution paths where supported." test="Compare aggregate FPS, p95 latency, deadline misses and GPU utilization."/>
    </Section>
-   <Section id="optimization" n="06" title="What optimizations would I investigate?">
-    <p>The productive question is not “Does Span-03 use every vLLM trick?” It is “What is the current bottleneck under realistic video traffic?” My starting hypothesis would prioritize temporal redundancy, state placement and deadline-aware execution over transformer-specific optimizations.</p>
+   <Section id="optimization" n="06" title="Where could Span-03 improve?">
+    <div className="overflow-hidden rounded-2xl border border-slate-200">
+     <div aria-hidden="true" className="hidden grid-cols-2 bg-slate-100 text-sm font-semibold text-slate-900 sm:grid">
+      <span className="px-5 py-3">What Respan showed</span>
+      <span className="px-5 py-3">What we could test</span>
+     </div>
+     <ul className="divide-y divide-slate-200 text-[15px] leading-6">
+      {[
+       ["Span-03 uses earlier frames to answer questions.", "Give uncertain observations less weight so one bad frame has less influence later."],
+       ["It counted animals correctly in 31 of 45 live checks, versus 38 on single frames.", "Recount from a fresh frame when animals enter or leave the scene."],
+       ["It processes five frames per second.", "Sample fewer frames in quiet scenes and check whether we still catch brief events."],
+       ["One camera stream costs $0.20 per hour at that rate.", "Process frames from several cameras together and measure the cost per stream."],
+      ].map(([finding, proposal])=>(
+       <li key={finding} className="grid sm:grid-cols-2">
+        <p className="px-5 pt-4 pb-2 sm:pb-4">
+         <span className="sr-only">What Respan showed. </span>{finding}
+        </p>
+        <p className="px-5 pb-4 text-slate-950 sm:bg-slate-50 sm:pt-4">
+         <strong className="sm:sr-only">What we could test. </strong>{proposal}
+        </p>
+       </li>
+      ))}
+     </ul>
+    </div>
+    <p className="text-sm leading-6 text-slate-500">Source <a className="underline underline-offset-4" href="https://www.respan.ai/blog/introducing-span-3">Respan’s launch demos and pricing</a>. The proposed changes still need testing.</p>
+    <details className="space-y-5">
+     <summary className="cursor-pointer text-sm font-medium text-slate-800">Explore the engineering details</summary>
     <div className="grid gap-3 sm:grid-cols-2">{[
      ["Temporal feature caching","Reuse valid frame features; benchmark encoder time and drift."],
      ["State-aware continuous batching","Combine independent streams without breaking temporal ordering."],
@@ -101,6 +126,7 @@ export default function Span03Article(){
     <p>For a 30-second clip, sampling 20 quiet seconds at 2 FPS and 10 active seconds at 10 FPS gives 140 frames, versus 150 at a fixed 5 FPS. A 200 ms event can fit entirely between quiet samples. Sweep event duration and onset time before selecting a lower sampling rate.</p>
     <p>A model cascade could route uncertain frames to a larger encoder. Even a confident shortcut must update memory consistently. Compare against an always-on reference after switching back to the full model and measure how long discrepancies persist.</p>
     <p>FlashAttention would matter only if there are attention-heavy blocks; PagedAttention only if the model actually has sizable token KV caches; speculative decoding only if there is an autoregressive decoding stage. Those are <strong>conditional</strong>, not universal, optimizations. A recurrent memory manager could be simpler and more useful than paging token history.</p>
+    </details>
    </Section>
    <Section id="experiments" n="07" title="How would we prove any of these ideas?">
     <Results/>
