@@ -1,0 +1,44 @@
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  cursor: pointer;
+  background: linear-gradient(to right, #334155 var(--filled), #e2e8f0 var(--filled)) center / 100% 4px no-repeat;
+  border-radius: 6px;
+  outline-offset: 2px;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border: 2px solid #334155;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0f172a30;
+}
+.slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  background: white;
+  border: 2px solid #334155;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0f172a30;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 32rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.drawer::backdrop { background: rgb(15 23 42 / 32%); }
+:global(html):has(.drawer[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] { animation: enter 240ms ease-out; }
+}
+@keyframes enter { from { transform: translateX(100%); } }

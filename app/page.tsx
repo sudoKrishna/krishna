@@ -40,16 +40,16 @@ export default function Home() {
             href="/blog/span-03"
             className="group inline-flex max-w-full items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
           >
-            <div className="grid h-[70px] w-[104px] shrink-0 place-items-center rounded-md border border-violet-200 bg-violet-50 text-center">
-              <span className="text-[11px] font-semibold tracking-[0.1em] text-violet-700">SPAN-03</span>
-              <span className="-mt-3 text-[10px] text-violet-500">Inference notes</span>
+            <div className="grid h-[70px] w-[104px] shrink-0 place-items-center rounded-md border border-slate-200 bg-slate-50 text-center">
+              <span className="text-[11px] font-semibold tracking-[0.1em] text-slate-700">SPAN-03</span>
+              <span className="-mt-3 text-[10px] text-slate-500">Inference notes</span>
             </div>
             <div>
               <h3 className="text-sm font-semibold tracking-tight sm:text-[15px]">
-                Span-03 under the hood? An inference engineer&apos;s hypothesis.
+                Span-03 under the hood
               </h3>
               <p className="mt-1 text-xs text-[var(--muted)]">
-                Independent speculation, diagrams, and possible optimizations.
+                How a video model might remember events and batch live streams.
               </p>
             </div>
           </Link>
