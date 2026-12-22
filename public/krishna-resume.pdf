@@ -1,0 +1,123 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R /Annots [8 0 R 9 0 R 10 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 7137 >>
+stream
+BT /F2 21.8 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 757.0 Tm (Krishna Chaudhary) Tj ET
+BT /F1 8.9 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 735.0 Tm (krishnachaudhary2007gt@gmail.com | +91 8077169879 | Delhi, India | github.com/sudoKrishna) Tj ET
+BT /F2 11.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 712.0 Tm (TECHNICAL SKILLS) Tj ET
+0.33 0.35 0.37 RG 0.5 w 40 709.0 m 572 709.0 l S
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 696.0 Tm (AI & ML: Machine Learning, Voice/TTS Inference, Agent Evaluation, LLM Inference) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 684.0 Tm (Languages: TypeScript, JavaScript, Python) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 672.0 Tm (Frontend: React, Next.js, Tailwind CSS) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 660.0 Tm (Backend: Node.js, Express, FastAPI, Prisma ORM, REST APIs, WebSocket \(ws\)) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 648.0 Tm (Databases: PostgreSQL, MongoDB, Redis) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 636.0 Tm (Cloud & Tools: Docker, AWS, Vercel, Turborepo, Git, GitHub, CI/CD, Bun) Tj ET
+BT /F2 11.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 609.0 Tm (EXPERIENCE) Tj ET
+0.33 0.35 0.37 RG 0.5 w 40 606.0 m 572 606.0 l S
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 593.0 Tm (DNE Labs, Inference Engineer) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 581.0 Tm (Remote | Nov 2026 - Present) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 567.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 567.0 Tm (Built vlllm, a custom PyTorch LLM inference runtime with request scheduling, FIFO admission,) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 557.0 Tm (continuous batching, batched decode, and per-request token streams.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 546.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 546.0 Tm (Implemented paged KV-cache block management, a Llama-style attention adapter, and greedy,) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 536.0 Tm (temperature and top-p sampling for autoregressive generation.) Tj ET
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 525.0 Tm (100xDevs, Full Stack Engineer) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 513.0 Tm (Delhi, India | Sep 2025 - Present) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 499.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 499.0 Tm (Ship full-stack features across React/Next.js frontends and Node.js/TypeScript services.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 488.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 488.0 Tm (Design REST APIs and Prisma/PostgreSQL data models; integrate Redis caching and) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 478.0 Tm (LLM-powered workflows.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 467.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 467.0 Tm (Own features from scoping through Vercel/AWS deployment and CI/CD with product teams.) Tj ET
+BT /F2 11.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 441.0 Tm (FEATURED PROJECTS) Tj ET
+0.33 0.35 0.37 RG 0.5 w 40 438.0 m 572 438.0 l S
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 425.0 Tm (shy: AI Coding Agent Harness) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 413.0 Tm (TypeScript, Bun, Next.js, OpenAI-Compatible API \(DeepSeek\)) Tj ET
+BT /F1 8.9 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 399.0 Tm (github.com/sudoKrishna/shy | Live: shy-lake.vercel.app) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 388.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 388.0 Tm (Built an autonomous coding-agent loop with tool use, parallel execution, token-aware) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 378.0 Tm (compaction, and destructive-command/SSRF guardrails.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 367.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 367.0 Tm (Improved SWE-bench Lite resolution from 8/18 \(44%\) to 12/18 \(67%\); an 11-task private) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 357.0 Tm (evaluation suite caught four production bugs.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 346.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 346.0 Tm (Shipped a Next.js demo streaming agent reasoning and tool calls over SSE.) Tj ET
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 335.0 Tm (Golt: AI-Powered App Builder) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 323.0 Tm (Next.js, TypeScript, Prisma, PostgreSQL, E2B, Turborepo) Tj ET
+BT /F1 8.9 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 309.0 Tm (github.com/sudoKrishna/golt | Live: golt-web-tau.vercel.app) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 298.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 298.0 Tm (Building a Bolt-style app builder that converts natural-language prompts into deployable) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 288.0 Tm (web apps through an LLM-driven generation pipeline.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 277.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 277.0 Tm (Runs generated code in isolated E2B sandboxes with an in-browser preview and edit loop.) Tj ET
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 266.0 Tm (AIR: UI Feedback for Coding Agents) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 254.0 Tm (UI annotation and structured feedback) Tj ET
+BT /F1 8.9 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 240.0 Tm (air-opal-phi.vercel.app) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 229.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 229.0 Tm (Built a UI annotation tool that turns clicked elements and notes into structured feedback) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 219.0 Tm (for coding agents such as Claude Code and Codex.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 208.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 208.0 Tm (Used by 500 users.) Tj ET
+BT /F2 10.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 197.0 Tm (Custom vLLM-Style LLM Inference Engine) Tj ET
+BT /F3 9.4 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 185.0 Tm (github.com/dne-labs/vlllm | Walkthrough on X) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 171.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 171.0 Tm (Built a single-GPU PyTorch prototype with request scheduling, continuous batching,) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 161.0 Tm (and paged GPU KV-cache management.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 150.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 150.0 Tm (Implemented correctness-oriented paged attention and temperature/top-p sampling;) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 140.0 Tm (hardware validation and performance benchmarks are pending.) Tj ET
+BT /F2 11.5 Tf 0.09 0.10 0.12 rg 1 0 0 1 40 114.0 Tm (OPEN SOURCE & EDUCATION) Tj ET
+0.33 0.35 0.37 RG 0.5 w 40 111.0 m 572 111.0 l S
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 98.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 98.0 Tm (Rocket.Chat Contributor: TypeScript codebase. | Deepgram Contributor: JavaScript SDK.) Tj ET
+BT /F1 9.1 Tf 0.09 0.10 0.12 rg 1 0 0 1 41 87.0 Tm (-) Tj ET
+BT /F1 9 Tf 0.09 0.10 0.12 rg 1 0 0 1 53 87.0 Tm (SimLab Contributor: Simulation platform. | FOSSASIA Contributor: Education software.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [40 525.0 572 611.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/dne-labs/vlllm) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [40 129.0 572 212.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/dne-labs/vlllm) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [400 725 572 742] /Border [0 0 0] /A << /S /URI /URI (https://github.com/sudoKrishna) >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000290 00000 n 
+0000000387 00000 n 
+0000000489 00000 n 
+0000000594 00000 n 
+0000007782 00000 n 
+0000007932 00000 n 
+0000008082 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+8227
+%%EOF
